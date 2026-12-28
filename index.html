@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <title>Emmanuel Atiso, Software Engineering Graduate</title>
+  <meta name="claude:search" content="Personal portfolio website of Emmanuel Atiso, a First-Class Software Engineering graduate in Sheffield. Opens on a bright cyan stage where a robotic arm drives along a track and lifts the project a visitor chooses, followed by the projects in full, study and work, skills and contact details.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Emmanuel Atiso is a First-Class Software Engineering graduate from Sheffield Hallam University, looking for junior and graduate technology roles.">
+
+  <!-- What people see when the link is shared, for example on LinkedIn -->
+  <meta property="og:title" content="Emmanuel Atiso, Software Engineering Graduate">
+  <meta property="og:description" content="First-Class Software Engineering graduate looking for junior and graduate technology roles. See my projects and CV.">
+  <meta property="og:type" content="website">
+
+  <!-- The small icon in the browser tab -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff9a4d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='%230a1730'%3EEA%3C/text%3E%3C/svg%3E">
+
+  <!-- The Archivo font, from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..800&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main">
+
+    <!-- ==================== HERO ====================
+         The arm is the menu: choose a project and it lifts that block. -->
+    <section class="hero" id="top">
+      <header class="container">
+        <nav class="nav" aria-label="Main">
+          <img src="Emman_pfp.jpeg" alt="Emmanuel Atiso" class="photo" width="472" height="472">
+          <ul>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <h1>Emmanuel Atiso</h1>
+      </header>
+
+      <div class="container hero-text">
+        <div>
+          <p class="lead">First-Class Software Engineering graduate in Sheffield, looking for a junior or graduate tech role.</p>
+          <div class="button-row">
+            <a class="button button-solid" href="Emmanuel-Atiso-CV.pdf" download>Download CV</a>
+            <a class="button" href="#contact">Contact me</a>
+          </div>
+        </div>
+        <!-- script.js changes this when a project is chosen -->
+        <div class="chosen" aria-live="polite">
+          <h2 id="chosen-title">Voice-controlled robotic arm</h2>
+          <p id="chosen-text">Say “pick” and it picks. Python and Arduino, built in a team of two.</p>
+          <a id="chosen-link" href="#arm">See this project</a>
+        </div>
+      </div>
+
+      <!-- The arm and the blocks are drawn in here by script.js -->
+      <svg id="stage" class="container" height="250" aria-hidden="true"></svg>
+
+      <div class="floor">
+        <div class="container floor-inner">
+          <p>Choose a project and my arm will fetch it</p>
+          <div class="project-buttons" id="project-buttons" role="group" aria-label="Choose a project">
+          <button type="button" data-project="arm" aria-pressed="true">Robotic arm</button>
+          <button type="button" data-project="complaints" aria-pressed="false">Complaint system</button>
+          <button type="button" data-project="game" aria-pressed="false">Card game</button>
+          <button type="button" data-project="aims" aria-pressed="false">AIMS stock control</button>
+          <button type="button" data-project="ai" aria-pressed="false">AI support desk</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="projects">
+
+      <!-- ==================== ROBOTIC ARM ==================== -->
+      <article class="arm" id="arm">
+        <div class="container">
+          <h2>The real arm listens to your voice</h2>
+          <ul class="facts">
+            <li><h3>Speak or type</h3><p>A Python app turns phrases like “left more” into commands for an Arduino.</p></li>
+            <li><h3>Five motors</h3><p>Each joint moves one degree at a time, so the arm glides instead of jerking.</p></li>
+            <li><h3>One-word tasks</h3><p>“Pick” and “drop” each run a whole sequence of movements.</p></li>
+          </ul>
+          <p class="meta">Final-year project, 2026. Built in a team of two. The arm above is a simulation that uses its real pick-up positions.</p>
+          <p class="links">
+            <a href="https://youtu.be/H1ilLcpVcLE">Watch the video</a>
+            <a href="https://github.com/Emmanuel-Atiso/Voice-Controlled-Robotic-Arm">See the code</a>
+          </p>
+        </div>
+      </article>
+
+      <!-- ==================== COMPLAINT SYSTEM ==================== -->
+      <article class="complaints" id="complaints">
+        <div class="container">
+          <div class="complaints-text">
+            <h2>One complaint, seen from three sides</h2>
+            <p>A PHP and MySQL web app for logging complaints and following them until they’re resolved.</p>
+            <!-- Buttons that swap the screenshot. See part 2 of script.js. -->
+            <div class="role-buttons" id="role-buttons" role="group" aria-label="Choose whose screen to see">
+              <button type="button" data-role="customer" aria-pressed="true">Customer</button>
+              <button type="button" data-role="agent" aria-pressed="false">Support agent</button>
+              <button type="button" data-role="admin" aria-pressed="false">Admin</button>
+            </div>
+            <p class="role-caption" id="role-caption" aria-live="polite">Customers follow every update, and can only open their own complaints.</p>
+            <p class="meta">Final-year software architecture project, January 2026. Real screens with sample data. Code available on request.</p>
+          </div>
+          <img id="role-image" src="complaints-customer.jpg" width="1585" height="966"
+               alt="Customer screen: one complaint with its details and a timeline of updates">
+        </div>
+      </article>
+
+      <!-- ==================== CARD GAME ==================== -->
+      <article class="game" id="game">
+        <img src="card-game.jpg" width="1400" height="787" loading="lazy"
+             alt="The card game in play: two spaceships face each other, with a hand of cards at the bottom">
+        <div class="game-text">
+          <h2>A card game that won 2nd place</h2>
+          <p>Players answer IBM SkillsBuild questions on AI, cloud and cybersecurity to earn the power to play cards.</p>
+          <p><strong>My part:</strong> the main menu and options panel in C#, testing, and the documentation.</p>
+          <p class="meta">Unity team project, 2025 Student Showcase.</p>
+          <p class="links">
+            <a href="https://blessingu.itch.io/ibmskillbuilddccg">Play it in your browser</a>
+            <a href="https://github.com/M00nlightbee/Skills-Enablement-DCCG">See the code</a>
+          </p>
+        </div>
+      </article>
+
+      <!-- ==================== AIMS AND THE AI PROJECT ==================== -->
+      <div class="container pair">
+        <article id="aims">
+          <h2>AIMS, stock control for clothing shops</h2>
+          <img src="aims-orders.jpg" width="1400" height="560" loading="lazy"
+               alt="The AIMS orders page, listing three clothing items with quantities, sizes and a total price">
+          <p><strong>My part:</strong> the first Chart.js dashboard, table filters and reports, and the order page above.</p>
+          <p class="meta">Team of four, 2024 to 2025. ASP.NET Core MVC and SQL Server.</p>
+          <p class="links"><a href="https://github.com/M00nlightbee/AIMS">See the code</a></p>
+        </article>
+        <article id="ai">
+          <h2>AI that helps support staff reply</h2>
+          <ol class="steps">
+            <li>A customer sends a complaint</li>
+            <li>The OpenAI API suggests a reply</li>
+            <li>A person decides what to send</li>
+          </ol>
+          <p>I wrote the requirements, test plan and ethics review, and designed the system.</p>
+          <p class="meta">Individual final-year project, 2026. Designed for PHP and MySQL.</p>
+        </article>
+      </div>
+
+      <!-- ==================== SMALLER WORK ==================== -->
+      <ul class="container rows">
+        <li>
+          <h3>SheffieldWellness database</h3>
+          <p>Database design, UML diagrams and SQL queries for a fictional health service.</p>
+          <a href="https://github.com/Emmanuel-Atiso/-Emmanuel-Atiso-s-Database-and-System-Modeling">See the diagrams</a>
+        </li>
+        <li>
+          <h3>Bus journey planner</h3>
+          <p>A team project plan with a business case, Gantt chart and risk register.</p>
+        </li>
+        <li>
+          <h3>Tic-tac-toe</h3>
+          <p>My first-year desktop game in C#.</p>
+          <a href="https://github.com/Emmanuel-Atiso/programming">See the project</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ==================== ABOUT, STUDY AND WORK ==================== -->
+    <section class="about" id="about">
+      <div class="container">
+        <h2>I worked alongside my degree</h2>
+        <p class="lead">Shops, a cinema, a warehouse and the Royal Mail taught me to stay accurate when it’s busy and to be someone a team can rely on.</p>
+        <div class="history">
+          <div>
+            <h3>Study</h3>
+            <ol>
+              <li><strong>BEng (Hons) Software Engineering, First Class Honours</strong><span>Sheffield Hallam University, 2023 to 2026</span></li>
+              <li><strong>BTEC Level 3 Extended Diploma in IT, DDM</strong><span>Longley Sixth Form, 2021 to 2023</span></li>
+            </ol>
+          </div>
+          <div>
+            <h3>Work</h3>
+            <ol>
+              <li><strong>Retail Assistant</strong><span>Supreme Staffing Agency, 2025 to now</span></li>
+              <li><strong>Customer Assistant</strong><span>Cineworld, 2024 to now</span></li>
+              <li><strong>Warehouse Operative</strong><span>Marks &amp; Spencer, 2023</span></li>
+              <li><strong>Mail Sorter</strong><span>Royal Mail through Angard Staffing, 2021 to 2023</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS ==================== -->
+    <section class="container skills" id="skills">
+      <h2>What I’ve worked with</h2>
+      <dl>
+        <div><dt>Web</dt><dd>HTML, CSS, JavaScript, PHP</dd></div>
+        <div><dt>Programming</dt><dd>C#, Java</dd></div>
+        <div><dt>Data</dt><dd>SQL, MySQL, database design</dd></div>
+        <div><dt>Tools and methods</dt><dd>Git, GitHub, Scrum, UML, C4</dd></div>
+        <div><dt>Used in projects</dt><dd>Unity, Arduino (C++), Python</dd></div>
+      </dl>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>Have a junior or graduate role?</h2>
+        <p class="email"><a href="mailto:eatiso2005@gmail.com">eatiso2005@gmail.com</a></p>
+        <div class="button-row">
+          <a class="button button-solid" href="Emmanuel-Atiso-CV.pdf" download>Download CV</a>
+          <a class="button" href="https://www.linkedin.com/in/emmanuel-atiso-494936334/">LinkedIn</a>
+          <a class="button" href="https://github.com/Emmanuel-Atiso">GitHub</a>
+        </div>
+        <p class="footer">© 2026 Emmanuel Atiso. Built with HTML, CSS and JavaScript.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
