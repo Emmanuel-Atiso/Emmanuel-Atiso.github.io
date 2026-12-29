@@ -99,7 +99,7 @@ a:active { opacity: 0.75; }
 .floor { margin-top: -12px; background: var(--navy); color: var(--white); }
 .floor-inner { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: var(--space-4); align-items: center; padding-block: var(--space-4) var(--space-5); }
 .floor p { font-weight: 600; line-height: 1.3; }
-.project-buttons { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-2); }
+.project-buttons { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2); }
 .project-buttons button, .role-buttons button {
   min-height: 52px;
   padding: var(--space-2) var(--space-3);
@@ -148,6 +148,14 @@ a:active { opacity: 0.75; }
 .game-text { align-self: center; max-width: 560px; padding: var(--space-5) var(--space-6); }
 .game h2 { font-size: clamp(2rem, 3.4vw, 3rem); }
 .game p { margin-top: var(--space-3); }
+
+/* Job tracker: the screenshot on the left, text on the right */
+.tracker { padding-block: var(--space-8); background: var(--cyan-pale); }
+.tracker .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-7); align-items: center; }
+.tracker img { order: -1; border-radius: 10px; }
+.tracker h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+.tracker p { margin-top: var(--space-4); }
+.tracker .links { margin-top: var(--space-2); }
 
 /* AIMS and the AI project */
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7); padding-block: var(--space-8) var(--space-7); }
@@ -199,12 +207,13 @@ a:active { opacity: 0.75; }
    ============================================================ */
 @media (max-width: 910px) {
   h1 { font-size: clamp(3.2rem, 17.5vw, 9rem); }
-  .hero-text, .complaints .container, .game, .pair, .history { grid-template-columns: minmax(0, 1fr); }
+  .hero-text, .complaints .container, .tracker .container, .game, .pair, .history { grid-template-columns: minmax(0, 1fr); }
   .floor-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
   .project-buttons { display: flex; flex-wrap: wrap; }
   .project-buttons button { min-height: 48px; }
   .facts { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); margin-top: var(--space-6); }
-  .complaints .container { gap: var(--space-5); }
+  .complaints .container, .tracker .container { gap: var(--space-5); }
+  .tracker img { order: 0; }
   .complaints img { width: 100%; border-right: 2px solid var(--navy); border-radius: 10px; }
   .role-caption { min-height: 0; }
   .game-text { max-width: none; padding: var(--space-6) var(--space-5) var(--space-7); }

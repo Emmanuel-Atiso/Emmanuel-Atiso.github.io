@@ -19,6 +19,10 @@ const projects = {
     title: "Skills Enablement card game",
     text: "Learn tech skills by playing cards. Won 2nd place at the Student Showcase."
   },
+  tracker: {
+    title: "Graduate Job Tracker",
+    text: "Keep job applications and deadlines in one place. Live now and free to use."
+  },
   aims: {
     title: "AIMS, stock control for shops",
     text: "I built the first charts dashboard, the filters and the reports."
